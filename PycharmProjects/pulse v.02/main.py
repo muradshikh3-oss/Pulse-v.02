@@ -46,6 +46,14 @@ while True:
         unique_tags = {tag for note in notes for tag in note["tags"]}
         print(f"Всего: {total}")
         print(f"Уникальных заметок: {len(unique_tags)}")
+        n = {}
+        for note in notes:
+            for tag in note["tags"]:
+                n[tag] = n.get(tag, 0) + 1
+        n = sorted(n.items(), key=lambda x: x[1], reverse=True)
+        print("Топ три частых тега: ")
+        for i in n[:3]:
+            print(i[0])
     elif cmd == "7":
         print("До свидания!")
         break
