@@ -35,12 +35,7 @@ while True:
         else:
             print("Заметки с таким тегом нет")
     elif cmd == "5":
-        number = int(input("Выберите заметку: "))
-        if 0 <= number <= len(notes):
-            del notes[number - 1]
-            print("Заметка успешно удалена")
-        else:
-            print("Такой заметки нет")
+        git commit -m "first commit"
     elif cmd == "6":
         total = len(notes)
         unique_tags = {tag for note in notes for tag in note["tags"]}
